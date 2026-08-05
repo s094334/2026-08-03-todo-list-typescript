@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
-import { signIn } from "../../apis";
+import { signUp } from "../../apis";
 import FormField from "../../common/FormField";
 import PrimaryButton from "../../common/PrimaryButton";
 import { AlertIcon } from "../../common/icons";
 import { fields } from "./data";
 
-function SignIn() {
+function Form() {
   const navigate = useNavigate();
   const [errorLog, setErrorLog] = useState("");
 
@@ -20,10 +20,9 @@ function SignIn() {
   const onSubmit = async (data) => {
     setErrorLog("");
     try {
-      const result = await signIn(data.email, data.password);
-      localStorage.setItem("nickname", result.nickname);
-      localStorage.setItem("token", result.token);
-      navigate("/todolist");
+      await signUp(data.email, data.password, data.name);
+      alert("恭喜成功註冊，歡迎加入");
+      navigate("/");
     } catch (error) {
       setErrorLog(error.response?.data?.message || "發生錯誤，請稍後再試");
     }
@@ -33,7 +32,12 @@ function SignIn() {
     <>
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
         {fields.map((field) => (
-          <FormField key={field.name} {...field} register={register} errors={errors} />
+          <FormField
+            key={field.name}
+            {...field}
+            register={register}
+            errors={errors}
+          />
         ))}
 
         {errorLog && (
@@ -44,21 +48,21 @@ function SignIn() {
         )}
 
         <PrimaryButton type="submit" className="w-full" disabled={isSubmitting}>
-          登入
+          建立帳號
         </PrimaryButton>
       </form>
 
       <div className="flex items-center gap-2 text-help opacity-70">
-        還沒有帳號？
+        已經有帳號了？
         <Link
-          to="/register"
+          to="/"
           className="font-heading inline-flex h-8 items-center rounded-card px-2.5 text-sm font-semibold tracking-[0.02em] text-accent-700 hover:bg-accent-100 active:bg-accent-200"
         >
-          建立帳號
+          登入
         </Link>
       </div>
     </>
   );
 }
 
-export default SignIn;
+export default Form;

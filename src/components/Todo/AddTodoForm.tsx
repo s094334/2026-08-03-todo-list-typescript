@@ -1,11 +1,11 @@
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import PrimaryButton from "../../common/PrimaryButton";
 import { PlusIcon } from "../../common/icons";
 
 function AddTodoForm({ onAdd, isAdding }) {
-  const { register, handleSubmit, reset, watch } = useForm();
+  const { register, handleSubmit, reset, control } = useForm();
 
-  const content = watch("content");
+  const content = useWatch({ control, name: "content" });
 
   const onSubmit = (data) => {
     onAdd(data.content, { onSuccess: () => reset() });

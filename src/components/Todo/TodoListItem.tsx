@@ -10,9 +10,9 @@ function TodoListItem({ id, status, content, onDelete, onToggle, onEdit }) {
   const onSubmit = (data) => {
     onEdit(
       { id, content: data.newContent },
-      { onSuccess: () => setIsEditing(false) }
+      { onSuccess: () => setIsEditing(false) },
     );
-  }
+  };
 
   return (
     <li
@@ -30,7 +30,11 @@ function TodoListItem({ id, status, content, onDelete, onToggle, onEdit }) {
         <CheckIcon />
       </span>
 
-      { isEditing ? <EditTodoForm content={content} onSubmit={ onSubmit } /> : <DisplayTodo content={content} /> }
+      {isEditing ? (
+        <EditTodoForm content={content} onSubmit={onSubmit} />
+      ) : (
+        <DisplayTodo content={content} />
+      )}
 
       <div className="flex items-center gap-0.5 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 max-lg:opacity-100">
         <button
@@ -49,7 +53,7 @@ function TodoListItem({ id, status, content, onDelete, onToggle, onEdit }) {
         </button>
       </div>
     </li>
-  )
-};
+  );
+}
 
 export default TodoListItem;

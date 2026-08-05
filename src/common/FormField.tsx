@@ -1,6 +1,14 @@
 import { AlertIcon } from "./icons";
 
-function FormField({ label, name, register, required, rules = {}, errors, ...props }) {
+function FormField({
+  label,
+  name,
+  register,
+  required,
+  rules = {},
+  errors,
+  ...props
+}) {
   const error = errors[name];
 
   return (
@@ -22,7 +30,10 @@ function FormField({ label, name, register, required, rules = {}, errors, ...pro
         {...register(name, { required, ...rules })}
       />
       {error && (
-        <p id={`${name}-error`} className="mt-2 flex items-center gap-1.5 text-xs text-danger-700">
+        <p
+          id={`${name}-error`}
+          className="mt-2 flex items-center gap-1.5 text-xs text-danger-700"
+        >
           <AlertIcon size={13} />
           {error.message}
         </p>
