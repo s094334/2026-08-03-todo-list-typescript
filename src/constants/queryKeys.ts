@@ -1,1 +1,1 @@
-export const todoKeys = { all: ['todos'] };
+export const todoKeys = { all: ["todos"] };

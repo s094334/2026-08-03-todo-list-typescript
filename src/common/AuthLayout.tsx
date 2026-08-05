@@ -14,8 +14,12 @@ function AuthLayout({ title, subtitle, children }) {
         <div className="relative flex w-[min(500px,100%)] flex-col gap-4 rounded-card border border-line p-section">
           <BlueprintMarks />
           <div>
-            <h2 className="font-heading text-h2 leading-[1.1] font-semibold">{title}</h2>
-            {subtitle && <p className="mt-label text-help opacity-60">{subtitle}</p>}
+            <h2 className="font-heading text-h2 leading-[1.1] font-semibold">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="mt-label text-help opacity-60">{subtitle}</p>
+            )}
           </div>
           {children}
         </div>

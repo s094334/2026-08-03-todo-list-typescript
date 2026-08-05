@@ -33,7 +33,12 @@ function SignIn() {
     <>
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
         {fields.map((field) => (
-          <FormField key={field.name} {...field} register={register} errors={errors} />
+          <FormField
+            key={field.name}
+            {...field}
+            register={register}
+            errors={errors}
+          />
         ))}
 
         {errorLog && (

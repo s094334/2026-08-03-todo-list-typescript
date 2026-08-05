@@ -19,7 +19,7 @@ export const PlusIcon = ({ size = 15 }) => (
 );
 
 export const CheckIcon = ({ size = 12 }) => (
-  <svg {...base} strokeWidth={2.5} width={size} height={size} >
+  <svg {...base} strokeWidth={2.5} width={size} height={size}>
     <path d="M20 6 9 17l-5-5" />
   </svg>
 );
@@ -52,7 +52,7 @@ export const FaceIcon = ({ size = 26 }) => (
 
 /** 登入頁的線框剪貼板插畫 */
 export const ClipboardIcon = ({ size = 168 }) => (
-  <svg {...base} viewBox="0 0 96 96" width={size} height={size} >
+  <svg {...base} viewBox="0 0 96 96" width={size} height={size}>
     <rect x="18" y="12" width="60" height="76" />
     <path d="M36 12V7h24v5" />
     <path d="M28 34l5 5 9-10" />

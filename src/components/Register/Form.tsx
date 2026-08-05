@@ -21,7 +21,7 @@ function Form() {
     setErrorLog("");
     try {
       await signUp(data.email, data.password, data.name);
-      alert('恭喜成功註冊，歡迎加入');
+      alert("恭喜成功註冊，歡迎加入");
       navigate("/");
     } catch (error) {
       setErrorLog(error.response?.data?.message || "發生錯誤，請稍後再試");
@@ -32,7 +32,12 @@ function Form() {
     <>
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
         {fields.map((field) => (
-          <FormField key={field.name} {...field} register={register} errors={errors} />
+          <FormField
+            key={field.name}
+            {...field}
+            register={register}
+            errors={errors}
+          />
         ))}
 
         {errorLog && (
