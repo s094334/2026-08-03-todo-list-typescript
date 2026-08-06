@@ -11,7 +11,7 @@ import type { RegisterFormValues } from "../../types/FormTypes";
 
 function Form() {
   const navigate = useNavigate();
-  const [errorLog, setErrorLog] = useState<string>("");
+  const [errorLog, setErrorLog] = useState("");
 
   type ApiErrorBody = {
     status: boolean;
@@ -27,7 +27,11 @@ function Form() {
   const onSubmit: SubmitHandler<RegisterFormValues> = async (data) => {
     setErrorLog("");
     try {
-      await signUp(data.email, data.password, data.name);
+      await signUp({
+        email: data.email,
+        password: data.password,
+        nickname: data.name,
+      });
       alert("恭喜成功註冊，歡迎加入");
       navigate("/");
     } catch (error) {

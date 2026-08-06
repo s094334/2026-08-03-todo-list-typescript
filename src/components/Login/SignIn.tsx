@@ -11,7 +11,7 @@ import type { SignInValues } from "../../types/FormTypes";
 
 function SignIn() {
   const navigate = useNavigate();
-  const [errorLog, setErrorLog] = useState<string>("");
+  const [errorLog, setErrorLog] = useState("");
 
   type ApiErrorBody = {
     status: boolean;
@@ -27,7 +27,10 @@ function SignIn() {
   const onSubmit: SubmitHandler<SignInValues> = async (data) => {
     setErrorLog("");
     try {
-      const result = await signIn(data.email, data.password);
+      const result = await signIn({
+        email: data.email,
+        password: data.password,
+      });
       localStorage.setItem("nickname", result.nickname);
       localStorage.setItem("token", result.token);
       navigate("/todolist");

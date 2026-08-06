@@ -21,7 +21,7 @@ function TodoListItem({
   onToggle,
   onEdit,
 }: TodoListItemProps) {
-  const [isEditing, setIsEditing] = useState<boolean>(false);
+  const [isEditing, setIsEditing] = useState(false);
   const checkboxId = `todo-${id}`;
 
   const onSubmit = (newContent: string) => {
