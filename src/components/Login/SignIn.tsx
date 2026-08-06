@@ -1,23 +1,30 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type SubmitHandler } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import { signIn } from "../../apis";
 import FormField from "../../common/FormField";
 import PrimaryButton from "../../common/PrimaryButton";
 import { AlertIcon } from "../../common/icons";
 import { fields } from "./data";
+import axios from "axios";
+import type { FormValues } from "../../types/FormTypes";
 
 function SignIn() {
   const navigate = useNavigate();
-  const [errorLog, setErrorLog] = useState("");
+  const [errorLog, setErrorLog] = useState<string>("");
+
+  type ApiErrorBody = {
+    status: boolean;
+    message: string;
+  };
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm();
+  } = useForm<FormValues>();
 
-  const onSubmit = async (data) => {
+  const onSubmit: SubmitHandler<FormValues> = async (data) => {
     setErrorLog("");
     try {
       const result = await signIn(data.email, data.password);
@@ -25,7 +32,11 @@ function SignIn() {
       localStorage.setItem("token", result.token);
       navigate("/todolist");
     } catch (error) {
-      setErrorLog(error.response?.data?.message || "發生錯誤，請稍後再試");
+      if (axios.isAxiosError<ApiErrorBody>(error)) {
+        setErrorLog(error.response?.data?.message || "發生錯誤，請稍後再試");
+      } else {
+        setErrorLog("發生錯誤，請稍後再試");
+      }
     }
   };
 
