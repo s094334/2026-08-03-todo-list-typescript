@@ -1,17 +1,31 @@
 import type { RegisterOptions, Path } from "react-hook-form";
 
-export type FormValues = {
+export type RegisterFormValues = {
   name: string;
   email: string;
   password: string;
   password2: string;
 };
 
-export type Field = {
+export type RegisterField = {
   label: string;
-  name: Path<FormValues>;
+  name: Path<RegisterFormValues>;
   type: string;
   placeholder: string;
   requiredMessage: string;
-  rules?: RegisterOptions<FormValues, Path<FormValues>>;
+  rules?: RegisterOptions<RegisterFormValues, Path<RegisterFormValues>>;
+}[];
+
+export type SignInValues = {
+  email: string;
+  password: string;
+};
+
+export type SignInField = {
+  label: string;
+  name: Path<SignInValues>;
+  type: string;
+  placeholder: string;
+  requiredMessage: string;
+  rules?: RegisterOptions<SignInValues, Path<SignInValues>>;
 }[];

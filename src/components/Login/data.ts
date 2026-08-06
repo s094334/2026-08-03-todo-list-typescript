@@ -1,6 +1,6 @@
-import type { Field } from "../../types/FormTypes";
+import type { SignInField } from "../../types/FormTypes";
 
-export const fields: Field = [
+export const fields: SignInField = [
   {
     label: "電子郵件",
     name: "email",

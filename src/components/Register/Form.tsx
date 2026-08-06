@@ -7,7 +7,7 @@ import PrimaryButton from "../../common/PrimaryButton";
 import { AlertIcon } from "../../common/icons";
 import { fields } from "./data";
 import axios from "axios";
-import type { FormValues } from "../../types/FormTypes";
+import type { RegisterFormValues } from "../../types/FormTypes";
 
 function Form() {
   const navigate = useNavigate();
@@ -22,9 +22,9 @@ function Form() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>();
+  } = useForm<RegisterFormValues>();
 
-  const onSubmit: SubmitHandler<FormValues> = async (data) => {
+  const onSubmit: SubmitHandler<RegisterFormValues> = async (data) => {
     setErrorLog("");
     try {
       await signUp(data.email, data.password, data.name);
