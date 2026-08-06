@@ -7,9 +7,10 @@ import TodoListItem from "./TodoListItem";
 import { AlertIcon } from "../../common/icons";
 import { useTodos } from "../../hooks/useTodos";
 import { filterTabs } from "./data";
+import type { TabStatus } from "./data";
 
 function Todolist() {
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState<TabStatus>("all");
 
   const {
     todos,

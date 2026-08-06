@@ -1,4 +1,11 @@
-export const filterTabs = [
+export type TabStatus = "all" | "pending" | "completed";
+
+type filterTab = {
+  name: string;
+  dataTab: TabStatus;
+};
+
+export const filterTabs: filterTab[] = [
   {
     name: "全部",
     dataTab: "all",
