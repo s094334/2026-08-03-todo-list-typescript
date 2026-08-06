@@ -1,13 +1,23 @@
-import { useForm, useWatch } from "react-hook-form";
+import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
 import PrimaryButton from "../../common/PrimaryButton";
 import { PlusIcon } from "../../common/icons";
 
-function AddTodoForm({ onAdd, isAdding }) {
-  const { register, handleSubmit, reset, control } = useForm();
+type AddTodoFormProps = {
+  onAdd: (content: string, options?: { onSuccess?: () => void }) => void;
+  isAdding: boolean;
+};
+
+type AddTodoFormValue = {
+  content: string;
+};
+
+function AddTodoForm({ onAdd, isAdding }: AddTodoFormProps) {
+  const { register, handleSubmit, reset, control } =
+    useForm<AddTodoFormValue>();
 
   const content = useWatch({ control, name: "content" });
 
-  const onSubmit = (data) => {
+  const onSubmit: SubmitHandler<AddTodoFormValue> = (data) => {
     onAdd(data.content, { onSuccess: () => reset() });
   };
 
