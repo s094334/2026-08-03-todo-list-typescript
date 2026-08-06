@@ -7,13 +7,7 @@ import PrimaryButton from "../../common/PrimaryButton";
 import { AlertIcon } from "../../common/icons";
 import { fields } from "./data";
 import axios from "axios";
-
-export type FormValues = {
-  name: string;
-  email: string;
-  password: string;
-  password2: string;
-};
+import type { FormValues } from "../../types/FormTypes";
 
 function Form() {
   const navigate = useNavigate();

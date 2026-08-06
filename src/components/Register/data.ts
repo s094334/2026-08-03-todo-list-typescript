@@ -1,16 +1,6 @@
-import type { RegisterOptions, Path } from "react-hook-form";
-import type { FormValues } from "./Form";
+import type { Field } from "../../types/FormTypes";
 
-type field = {
-  label: string;
-  name: Path<FormValues>;
-  type: string;
-  placeholder: string;
-  requiredMessage: string;
-  rules?: RegisterOptions<FormValues, Path<FormValues>>;
-}[];
-
-export const fields: field = [
+export const fields: Field = [
   {
     label: "姓名",
     name: "name",
