@@ -18,7 +18,7 @@ const getErrorMessage = (error: Error) => {
   }
 };
 
-type EditPayload = {
+export type EditPayload = {
   id: string;
   content: string;
 };

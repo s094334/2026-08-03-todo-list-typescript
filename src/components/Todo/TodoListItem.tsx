@@ -2,14 +2,31 @@ import { useState } from "react";
 import EditTodoForm from "./EditTodoForm";
 import DisplayTodo from "./DisplayTodo";
 import { CheckIcon, PencilIcon, TrashIcon } from "../../common/icons";
+import { type EditPayload } from "../../hooks/useTodos";
 
-function TodoListItem({ id, status, content, onDelete, onToggle, onEdit }) {
-  const [isEditing, setIsEditing] = useState(false);
+type TodoListItemProps = {
+  id: string;
+  status: boolean;
+  content: string;
+  onDelete: (id: string) => void;
+  onToggle: (id: string) => void;
+  onEdit: (payload: EditPayload, onSuccess: { onSuccess: () => void }) => void;
+};
+
+function TodoListItem({
+  id,
+  status,
+  content,
+  onDelete,
+  onToggle,
+  onEdit,
+}: TodoListItemProps) {
+  const [isEditing, setIsEditing] = useState<boolean>(false);
   const checkboxId = `todo-${id}`;
 
-  const onSubmit = (data) => {
+  const onSubmit = (newContent: string) => {
     onEdit(
-      { id, content: data.newContent },
+      { id, content: newContent },
       { onSuccess: () => setIsEditing(false) },
     );
   };
