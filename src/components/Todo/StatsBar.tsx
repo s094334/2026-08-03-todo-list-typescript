@@ -1,6 +1,11 @@
 import { TrashIcon } from "../../common/icons";
+type StatProps = {
+  label: string;
+  value: number;
+  accent?: boolean;
+};
 
-function Stat({ label, value, accent }) {
+function Stat({ label, value, accent }: StatProps) {
   return (
     <div className="bg-paper px-row py-3.5">
       <div className="text-micro tracking-[0.12em] uppercase opacity-55">
@@ -15,7 +20,21 @@ function Stat({ label, value, accent }) {
   );
 }
 
-function StatsBar({ total, activeCount, doneCount, onClear, disabled }) {
+type StatsBarProps = {
+  total: number;
+  activeCount: number;
+  doneCount: number;
+  onClear: () => void;
+  disabled: boolean;
+};
+
+function StatsBar({
+  total,
+  activeCount,
+  doneCount,
+  onClear,
+  disabled,
+}: StatsBarProps) {
   return (
     <div className="mt-block grid grid-cols-[repeat(3,1fr)_76px] gap-px overflow-hidden rounded-card border border-line bg-line">
       <Stat label="全部" value={total} />
