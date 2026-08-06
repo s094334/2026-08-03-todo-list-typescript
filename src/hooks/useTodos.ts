@@ -1,10 +1,27 @@
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { getTodos, postTodo, deleteTodo, toggleStatus, putTodo } from "../apis";
 import { todoKeys } from "../constants/queryKeys";
+import axios from "axios";
 
 const errorMessage = "發生錯誤，請稍後再試";
-const getErrorMessage = (error) =>
-  error ? error.response?.data?.message || errorMessage : "";
+
+type ApiErrorBody = {
+  status: boolean;
+  message: string;
+};
+
+const getErrorMessage = (error: Error) => {
+  if (axios.isAxiosError<ApiErrorBody>(error)) {
+    return error.response?.data.message || errorMessage;
+  } else {
+    return errorMessage;
+  }
+};
+
+type EditPayload = {
+  id: string;
+  content: string;
+};
 
 export function useTodos() {
   const queryClient = useQueryClient();
@@ -32,7 +49,7 @@ export function useTodos() {
   });
 
   const editTodoMutation = useMutation({
-    mutationFn: ({ id, content }) => putTodo(id, content),
+    mutationFn: ({ id, content }: EditPayload) => putTodo(id, content),
     onSettled: invalidateTodos,
   });
 
@@ -54,7 +71,7 @@ export function useTodos() {
     editTodoMutation.error,
     clearCompletedMutation.error,
   ]
-    .filter(Boolean)
+    .filter((error) => error !== null)
     .map(getErrorMessage);
 
   return {
