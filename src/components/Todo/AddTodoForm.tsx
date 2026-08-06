@@ -3,7 +3,7 @@ import PrimaryButton from "../../common/PrimaryButton";
 import { PlusIcon } from "../../common/icons";
 
 type AddTodoFormProps = {
-  onAdd: (content: string, options?: { onSuccess?: () => void }) => void;
+  onAdd: (content: string, option: { onSuccess: () => void }) => void;
   isAdding: boolean;
 };
 

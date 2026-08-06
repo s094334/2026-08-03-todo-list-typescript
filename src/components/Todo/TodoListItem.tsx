@@ -10,7 +10,7 @@ type TodoListItemProps = {
   content: string;
   onDelete: (id: string) => void;
   onToggle: (id: string) => void;
-  onEdit: (payload: EditPayload, onSuccess: { onSuccess: () => void }) => void;
+  onEdit: (payload: EditPayload, option: { onSuccess: () => void }) => void;
 };
 
 function TodoListItem({
