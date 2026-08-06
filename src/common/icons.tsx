@@ -10,7 +10,7 @@ const base = {
   strokeWidth: 1.5,
   strokeLinecap: "round",
   strokeLinejoin: "round",
-};
+} as const;
 
 export const PlusIcon = ({ size = 15 }) => (
   <svg {...base} width={size} height={size}>
