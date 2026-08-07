@@ -1,6 +1,6 @@
 import { Navigate } from "react-router";
 
-function ProtectedRoutes({ children }) {
+function ProtectedRoutes({ children }: { children: React.ReactNode }) {
   const token = localStorage.getItem("token");
   if (!token) {
     return <Navigate to="/" replace />;

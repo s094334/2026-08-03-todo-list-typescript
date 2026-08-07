@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type SubmitHandler } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import { signUp } from "../../apis";
 import FormField from "../../common/FormField";
 import PrimaryButton from "../../common/PrimaryButton";
 import { AlertIcon } from "../../common/icons";
 import { fields } from "./data";
+import axios from "axios";
+import type { RegisterFormValues, ApiErrorBody } from "../../types/FormTypes";
 
 function Form() {
   const navigate = useNavigate();
@@ -15,16 +17,24 @@ function Form() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm();
+  } = useForm<RegisterFormValues>();
 
-  const onSubmit = async (data) => {
+  const onSubmit: SubmitHandler<RegisterFormValues> = async (data) => {
     setErrorLog("");
     try {
-      await signUp(data.email, data.password, data.name);
+      await signUp({
+        email: data.email,
+        password: data.password,
+        nickname: data.name,
+      });
       alert("恭喜成功註冊，歡迎加入");
       navigate("/");
     } catch (error) {
-      setErrorLog(error.response?.data?.message || "發生錯誤，請稍後再試");
+      if (axios.isAxiosError<ApiErrorBody>(error)) {
+        setErrorLog(error.response?.data?.message || "發生錯誤，請稍後再試");
+      } else {
+        setErrorLog("發生錯誤，請稍後再試");
+      }
     }
   };
 

@@ -1,15 +1,32 @@
 import { AlertIcon } from "./icons";
+import type {
+  UseFormRegister,
+  FieldErrors,
+  FieldError,
+  RegisterOptions,
+  Path,
+  FieldValues,
+} from "react-hook-form";
 
-function FormField({
+type FormFieldProps<T extends FieldValues> = {
+  label: string;
+  name: Path<T>;
+  requiredMessage: string;
+  register: UseFormRegister<T>;
+  errors: FieldErrors<T>;
+  rules?: RegisterOptions<T, Path<T>>;
+} & React.ComponentProps<"input">;
+
+function FormField<T extends FieldValues>({
   label,
   name,
   register,
-  required,
+  requiredMessage,
   rules = {},
   errors,
   ...props
-}) {
-  const error = errors[name];
+}: FormFieldProps<T>) {
+  const error = errors[name] as FieldError | undefined;
 
   return (
     <div>
@@ -27,7 +44,7 @@ function FormField({
             : "border-line bg-field hover:border-ink/30 focus:border-2 focus:border-accent-600 focus:ring-2 focus:ring-accent-600/20"
         }`}
         {...props}
-        {...register(name, { required, ...rules })}
+        {...register(name, { required: requiredMessage, ...rules })}
       />
       {error && (
         <p

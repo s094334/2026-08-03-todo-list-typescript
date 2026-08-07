@@ -5,7 +5,13 @@ import BlueprintMarks from "./BlueprintMarks";
  * 登入／註冊共用的左右分割版面。
  * children 放進右側的線框卡片內，卡片本身已是 flex-col gap-4。
  */
-function AuthLayout({ title, subtitle, children }) {
+type AuthLayoutProps = {
+  title: string;
+  subtitle?: string;
+  children: React.ReactNode;
+};
+
+function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col p-4 lg:flex-row lg:p-11">
       <AuthHero />

@@ -4,13 +4,9 @@ import { todoKeys } from "../constants/queryKeys";
 import axios from "axios";
 import type { Todo } from "../apis";
 import type { UseMutateFunction } from "@tanstack/react-query";
+import type { ApiErrorBody } from "../types/FormTypes";
 
 const errorMessage = "發生錯誤，請稍後再試";
-
-type ApiErrorBody = {
-  status: boolean;
-  message: string;
-};
 
 const getErrorMessage = (error: Error) => {
   if (axios.isAxiosError<ApiErrorBody>(error)) {

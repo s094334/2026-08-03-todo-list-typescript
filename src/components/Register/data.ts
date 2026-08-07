@@ -1,17 +1,19 @@
-export const fields = [
+import type { FieldConfig, RegisterFormValues } from "../../types/FormTypes";
+
+export const fields: FieldConfig<RegisterFormValues> = [
   {
     label: "姓名",
     name: "name",
     type: "text",
     placeholder: "請輸入您的姓名",
-    required: "請輸入您的姓名",
+    requiredMessage: "請輸入您的姓名",
   },
   {
     label: "電子郵件",
     name: "email",
     type: "email",
     placeholder: "you@studio.co",
-    required: "請輸入 email",
+    requiredMessage: "請輸入 email",
     rules: {
       pattern: {
         value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
@@ -24,7 +26,7 @@ export const fields = [
     name: "password",
     type: "password",
     placeholder: "至少 6 個字元",
-    required: "請輸入密碼",
+    requiredMessage: "請輸入密碼",
     rules: {
       minLength: { value: 6, message: "密碼至少需要 6 個字元" },
     },
@@ -34,10 +36,10 @@ export const fields = [
     name: "password2",
     type: "password",
     placeholder: "再輸入一次",
-    required: "請再次輸入密碼",
+    requiredMessage: "請再次輸入密碼",
     rules: {
       minLength: { value: 6, message: "密碼至少需要 6 個字元" },
-      validate: (value, { password }) =>
+      validate: (value: string, { password }: { password: string }) =>
         value === password || "再次輸入的密碼不符",
     },
   },
