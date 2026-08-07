@@ -1,6 +1,6 @@
-import type { RegisterField } from "../../types/FormTypes";
+import type { FieldConfig, RegisterFormValues } from "../../types/FormTypes";
 
-export const fields: RegisterField = [
+export const fields: FieldConfig<RegisterFormValues> = [
   {
     label: "姓名",
     name: "name",
