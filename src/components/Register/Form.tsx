@@ -7,16 +7,11 @@ import PrimaryButton from "../../common/PrimaryButton";
 import { AlertIcon } from "../../common/icons";
 import { fields } from "./data";
 import axios from "axios";
-import type { RegisterFormValues } from "../../types/FormTypes";
+import type { RegisterFormValues, ApiErrorBody } from "../../types/FormTypes";
 
 function Form() {
   const navigate = useNavigate();
   const [errorLog, setErrorLog] = useState("");
-
-  type ApiErrorBody = {
-    status: boolean;
-    message: string;
-  };
 
   const {
     register,

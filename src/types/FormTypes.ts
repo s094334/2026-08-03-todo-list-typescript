@@ -29,3 +29,8 @@ export type SignInField = {
   requiredMessage: string;
   rules?: RegisterOptions<SignInValues, Path<SignInValues>>;
 }[];
+
+export type ApiErrorBody = {
+  status: boolean;
+  message: string;
+};
