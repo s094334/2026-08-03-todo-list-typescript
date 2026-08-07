@@ -1,4 +1,13 @@
-function FilterTodoBtn({ name, dataTab, isSelected, onFilter }) {
+import type { TabStatus } from "./data";
+
+type FilterProps = {
+  name: string;
+  dataTab: TabStatus;
+  isSelected: boolean;
+  onFilter: (dataTab: TabStatus) => void;
+};
+
+function FilterTodoBtn({ name, dataTab, isSelected, onFilter }: FilterProps) {
   return (
     <button
       type="button"

@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type SubmitHandler } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import { signIn } from "../../apis";
 import FormField from "../../common/FormField";
 import PrimaryButton from "../../common/PrimaryButton";
 import { AlertIcon } from "../../common/icons";
 import { fields } from "./data";
+import axios from "axios";
+import type { SignInValues, ApiErrorBody } from "../../types/FormTypes";
 
 function SignIn() {
   const navigate = useNavigate();
@@ -15,17 +17,24 @@ function SignIn() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm();
+  } = useForm<SignInValues>();
 
-  const onSubmit = async (data) => {
+  const onSubmit: SubmitHandler<SignInValues> = async (data) => {
     setErrorLog("");
     try {
-      const result = await signIn(data.email, data.password);
+      const result = await signIn({
+        email: data.email,
+        password: data.password,
+      });
       localStorage.setItem("nickname", result.nickname);
       localStorage.setItem("token", result.token);
       navigate("/todolist");
     } catch (error) {
-      setErrorLog(error.response?.data?.message || "發生錯誤，請稍後再試");
+      if (axios.isAxiosError<ApiErrorBody>(error)) {
+        setErrorLog(error.response?.data?.message || "發生錯誤，請稍後再試");
+      } else {
+        setErrorLog("發生錯誤，請稍後再試");
+      }
     }
   };
 
@@ -33,7 +42,12 @@ function SignIn() {
     <>
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
         {fields.map((field) => (
-          <FormField key={field.name} {...field} register={register} errors={errors} />
+          <FormField
+            key={field.name}
+            {...field}
+            register={register}
+            errors={errors}
+          />
         ))}
 
         {errorLog && (

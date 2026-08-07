@@ -2,17 +2,34 @@ import { useState } from "react";
 import EditTodoForm from "./EditTodoForm";
 import DisplayTodo from "./DisplayTodo";
 import { CheckIcon, PencilIcon, TrashIcon } from "../../common/icons";
+import { type EditPayload } from "../../hooks/useTodos";
 
-function TodoListItem({ id, status, content, onDelete, onToggle, onEdit }) {
+type TodoListItemProps = {
+  id: string;
+  status: boolean;
+  content: string;
+  onDelete: (id: string) => void;
+  onToggle: (id: string) => void;
+  onEdit: (payload: EditPayload, option: { onSuccess: () => void }) => void;
+};
+
+function TodoListItem({
+  id,
+  status,
+  content,
+  onDelete,
+  onToggle,
+  onEdit,
+}: TodoListItemProps) {
   const [isEditing, setIsEditing] = useState(false);
   const checkboxId = `todo-${id}`;
 
-  const onSubmit = (data) => {
+  const onSubmit = (newContent: string) => {
     onEdit(
-      { id, content: data.newContent },
-      { onSuccess: () => setIsEditing(false) }
+      { id, content: newContent },
+      { onSuccess: () => setIsEditing(false) },
     );
-  }
+  };
 
   return (
     <li
@@ -30,7 +47,11 @@ function TodoListItem({ id, status, content, onDelete, onToggle, onEdit }) {
         <CheckIcon />
       </span>
 
-      { isEditing ? <EditTodoForm content={content} onSubmit={ onSubmit } /> : <DisplayTodo content={content} /> }
+      {isEditing ? (
+        <EditTodoForm content={content} onSubmit={onSubmit} />
+      ) : (
+        <DisplayTodo content={content} />
+      )}
 
       <div className="flex items-center gap-0.5 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 max-lg:opacity-100">
         <button
@@ -49,7 +70,7 @@ function TodoListItem({ id, status, content, onDelete, onToggle, onEdit }) {
         </button>
       </div>
     </li>
-  )
-};
+  );
+}
 
 export default TodoListItem;
