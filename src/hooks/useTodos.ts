@@ -2,6 +2,8 @@ import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { getTodos, postTodo, deleteTodo, toggleStatus, putTodo } from "../apis";
 import { todoKeys } from "../constants/queryKeys";
 import axios from "axios";
+import type { Todo } from "../apis";
+import type { UseMutateFunction } from "@tanstack/react-query";
 import type { ApiErrorBody } from "../types/FormTypes";
 
 const errorMessage = "發生錯誤，請稍後再試";
@@ -19,37 +21,48 @@ export type EditPayload = {
   content: string;
 };
 
-export function useTodos() {
+type UseTodosResult = {
+  todos: Todo[];
+  isAdding: boolean;
+  errorLog: string[];
+  addTodo: UseMutateFunction<Todo, Error, string>;
+  removeTodo: UseMutateFunction<void, Error, string>;
+  toggleTodo: UseMutateFunction<void, Error, string>;
+  editTodo: UseMutateFunction<void, Error, EditPayload>;
+  clearCompleted: UseMutateFunction<void[], Error, void>;
+};
+
+export function useTodos(): UseTodosResult {
   const queryClient = useQueryClient();
   const invalidateTodos = () =>
     queryClient.invalidateQueries({ queryKey: todoKeys.all });
 
-  const todos = useQuery({
+  const todos = useQuery<Todo[]>({
     queryKey: todoKeys.all,
     queryFn: async ({ signal }) => getTodos({ signal }),
   });
 
-  const addTodoMutation = useMutation({
+  const addTodoMutation = useMutation<Todo, Error, string>({
     mutationFn: postTodo,
     onSettled: invalidateTodos,
   });
 
-  const removeTodoMutation = useMutation({
+  const removeTodoMutation = useMutation<void, Error, string>({
     mutationFn: deleteTodo,
     onSettled: invalidateTodos,
   });
 
-  const toggleTodoMutation = useMutation({
+  const toggleTodoMutation = useMutation<void, Error, string>({
     mutationFn: toggleStatus,
     onSettled: invalidateTodos,
   });
 
-  const editTodoMutation = useMutation({
+  const editTodoMutation = useMutation<void, Error, EditPayload>({
     mutationFn: ({ id, content }: EditPayload) => putTodo(id, content),
     onSettled: invalidateTodos,
   });
 
-  const clearCompletedMutation = useMutation({
+  const clearCompletedMutation = useMutation<void[], Error, void>({
     mutationFn: () =>
       Promise.all(
         (todos.data ?? [])
